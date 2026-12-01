@@ -2,6 +2,7 @@
 #include <fstream>
 #include <string>
 #include <unordered_map>
+#include <vector>
 using namespace std;
 
 /**
@@ -33,9 +34,24 @@ unordered_map<string, int> buildIdToCount() {
 int main() {
     unordered_map<string, int> id_to_count = buildIdToCount();
 
-    // for (int id = 0; id < id_to_count.size(); id++) {
-    //     // if
-    // }
+    int delete_counter = 3;
+    vector<string> top_3_most_frequent_ids;
+
+    int best_count = 0;
+
+    for (const auto& entry : id_to_count) {
+        // is last entry
+        if () {
+            id_to_count.erase(top_3_most_frequent_ids[delete_counter - 1]);
+            delete_counter--;
+        }
+
+        if (entry.second > best_count) {
+            best_count = entry.second;
+            top_3_most_frequent_ids[delete_counter - 1] = entry.first;
+        }
+    }
+
 
     return 0;
 }
