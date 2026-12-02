@@ -34,23 +34,33 @@ unordered_map<string, int> buildIdToCount() {
 int main() {
     unordered_map<string, int> id_to_count = buildIdToCount();
 
-    int delete_counter = 3;
-    vector<string> top_3_most_frequent_ids;
-
+    unordered_map<string, int> winning_ids;
     int best_count = 0;
 
-    for (const auto& entry : id_to_count) {
-        // is last entry
-        if () {
-            id_to_count.erase(top_3_most_frequent_ids[delete_counter - 1]);
-            delete_counter--;
-        }
-
-        if (entry.second > best_count) {
-            best_count = entry.second;
-            top_3_most_frequent_ids[delete_counter - 1] = entry.first;
+    // first best id
+    for (auto& pair: id_to_count) {
+        int count = pair.second;
+        if (count > best_count) {
+            best_count = count;
+            winning_ids[pair.first] = count;
         }
     }
+
+    // now remove id and find the second best id
+    for (auto& pair : winning_ids)
+        if (pair.second == best_count) {
+            id_to_count.erase(pair.first);
+        }
+
+
+    // best_count = 0;
+    // for (auto& pair: id_to_count) {
+    //     int count = pair.second;
+    //     if (count > best_count) {
+    //         best_count = count;
+    //         winning_ids[pair.first] = count;
+    //     }
+    // }
 
 
     return 0;
